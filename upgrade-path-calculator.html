@@ -106,8 +106,10 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
 .rule{border-left:3px solid var(--path); padding:2px 0 2px 14px}
 .rule h3{font-size:1rem; margin:0 0 4px}
 .rule p{color:var(--muted); font-size:.93rem}
-.foot{margin-top:28px; font-size:.85rem; color:var(--muted)}
-.foot a{color:var(--path)}
+.note{margin-top:40px; padding:18px 20px; border-radius:12px; background:var(--path-soft); border-left:4px solid var(--path)}
+.note h2{font-size:1rem; margin:0 0 6px; color:var(--path)}
+.note p{font-size:.95rem; color:var(--ink)}
+.note a{color:var(--path); font-weight:600}
 
 .result.exporting .track-scroll{overflow:visible; margin-left:0; margin-right:0; padding-left:0; padding-right:0}
 .result.exporting .track{flex-wrap:wrap; min-width:0; row-gap:22px}
@@ -120,7 +122,7 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
   :root{--bg:#fff; --surface:#fff; --ink:#111; --muted:#555; --line:#bbb; --path:#0d4b9f; --path-soft:#E3EBF7; --full:#00835A; --full-mark:#00af62; --full-soft:#DDF5E9; color-scheme:light}
   body{background:#fff}
   .wrap{padding:0; max-width:none}
-  .pickers,.status,.rules,.foot,.actions{display:none !important}
+  .pickers,.status,.rules,.actions,.note,.check{display:none !important}
   .result{border:0; padding:0; break-inside:avoid}
   .track-scroll{overflow:visible}
   .track{flex-wrap:wrap; min-width:0; row-gap:22px}
@@ -170,7 +172,10 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
     <div class="rule"><h3>Regular Release as target</h3><p>If a Full Release lies in between, install the latest one first, then the target.</p></div>
     <div class="rule"><h3>Several Full Releases in between</h3><p>Skip the older ones. Only the latest Full Release before the target is needed.</p></div>
   </div>
-  <p class="foot" id="foot"></p>
+  <aside class="note" id="note">
+    <h2>Before you upgrade</h2>
+    <p id="noteText">This tool helps you plan your upgrade path. It does not replace the product documentation: always refer to the Installation Guide for detailed instructions before you start.</p>
+  </aside>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -180,10 +185,11 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
      ADMIN: products and the JSON file that holds each product's releases.
      The JSON files live in the same folder as this page.
      ===================================================================== */
+  // "docs" is the Installation Guide link shown in the note at the bottom of the page.
   const PRODUCTS = [
-    { id: "adss-server",       name: "ADSS Server",        file: "adss-server.json" },
-    { id: "signinghub",        name: "SigningHub",         file: "signinghub.json" },
-    { id: "adss-webra-server", name: "ADSS Web RA Server", file: "adss-webra-server.json" }
+    { id: "adss-server",       name: "ADSS Server",        file: "adss-server.json",       docs: "https://docs.ascertia.com/adss-server-installation-guide" },
+    { id: "signinghub",        name: "SigningHub",         file: "signinghub.json",        docs: "" },
+    { id: "adss-webra-server", name: "ADSS Web RA Server", file: "adss-webra-server.json", docs: "" }
   ];
   // Display names for platform keys used inside a product's JSON file.
   // A key without an entry here is shown as written.
@@ -276,11 +282,22 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
     variants = null; variantSel = "";
     $("variantField").hidden = true; document.querySelector(".pickers").classList.remove("has-variant");
   }
+  function updateNote(){
+    const base = "This tool helps you plan your upgrade path. It does not replace the product documentation: always refer to the ";
+    const tail = " for detailed instructions before you start.";
+    if(product && product.docs){
+      $("noteText").innerHTML = esc(base) + `<a href="${esc(product.docs)}" target="_blank" rel="noopener">${esc(product.name)} Installation Guide</a>` + esc(tail);
+    } else if(product){
+      $("noteText").textContent = base + product.name + " Installation Guide" + tail;
+    } else {
+      $("noteText").textContent = base + "Installation Guide" + tail;
+    }
+  }
   function variantLabel(){ return variants && variantSel ? (VARIANT_LABELS[variantSel] || variantSel) : ""; }
 
   async function loadProduct(id){
     product = PRODUCTS.find(p => p.id === id) || null;
-    hideResult();
+    hideResult(); updateNote();
     if(!product){
       hideVariant(); resetVersions("Select a product first"); setStatus("");
       $("intro").textContent = "This explains the steps to follow to determine the path you need to take to update your version of the product.";
@@ -418,7 +435,6 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
 
   fillProducts();
   if(window.parent !== window){
-    $("foot").innerHTML = `Having trouble saving? <a href="${esc(location.href.split("#")[0])}" target="_blank" rel="noopener">Open the calculator in a new tab</a>.`;
     try{ window.parent.postMessage({ action: "@webframe.ready" }, "*"); }catch(e){}
   }
 })();
