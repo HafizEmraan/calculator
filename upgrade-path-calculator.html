@@ -14,22 +14,10 @@
 <style>
 :root{
   /* Ascertia brand: blue #0d4b9f, green #00af62, black, white */
-  --bg:#F4F6FA; --surface:#FFFFFF; --ink:#101418; --muted:#5A6572; --line:#D6DCE5;
+  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#101418; --muted:#5A6572; --line:#D6DCE5;
   --path:#0d4b9f; --path-soft:#E3EBF7; --full:#00835A; --full-mark:#00af62; --full-soft:#DDF5E9; --warn:#9A4A00; --warn-soft:#FBEBDD;
   color-scheme:light; box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0F1419; --surface:#171D25; --ink:#E8EDF3; --muted:#9AA6B5; --line:#2A3441;
-    --path:#6FA3F2; --path-soft:#17294A; --full:#3FD08A; --full-mark:#00af62; --full-soft:#113826; --warn:#F0A660; --warn-soft:#3A2614;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0F1419; --surface:#171D25; --ink:#E8EDF3; --muted:#9AA6B5; --line:#2A3441;
-  --path:#6FA3F2; --path-soft:#17294A; --full:#3FD08A; --full-mark:#00af62; --full-soft:#113826; --warn:#F0A660; --warn-soft:#3A2614;
-  color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -55,7 +43,7 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
 .status{margin-top:12px; min-height:1.5em; font-size:.92rem; color:var(--muted)}
 .status.err{color:var(--warn)}
 
-.result{margin-top:24px; background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:28px 24px}
+.result{margin-top:24px; background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:28px 24px; box-shadow:0 2px 12px rgba(13,75,159,.06)}
 .result[hidden]{display:none}
 .result-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px}
 .product-tag{font-size:.85rem; font-weight:600; color:var(--muted); letter-spacing:.02em; text-transform:uppercase}
