@@ -13,21 +13,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#EEF1F4; --surface:#FFFFFF; --ink:#18202B; --muted:#5B6676; --line:#D3D9E1;
-  --path:#2742B0; --path-soft:#DFE5FA; --full:#0E6B66; --full-soft:#D7EDEA; --warn:#9A4A00; --warn-soft:#FBEBDD;
+  /* Ascertia brand: blue #0d4b9f, green #00af62, black, white */
+  --bg:#F4F6FA; --surface:#FFFFFF; --ink:#101418; --muted:#5A6572; --line:#D6DCE5;
+  --path:#0d4b9f; --path-soft:#E3EBF7; --full:#00835A; --full-mark:#00af62; --full-soft:#DDF5E9; --warn:#9A4A00; --warn-soft:#FBEBDD;
   color-scheme:light; box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#12161C; --surface:#1A2029; --ink:#E7ECF2; --muted:#9AA5B4; --line:#2C3542;
-    --path:#8EA2FF; --path-soft:#1F2847; --full:#4FC2B8; --full-soft:#173634; --warn:#F0A660; --warn-soft:#3A2614;
+    --bg:#0F1419; --surface:#171D25; --ink:#E8EDF3; --muted:#9AA6B5; --line:#2A3441;
+    --path:#6FA3F2; --path-soft:#17294A; --full:#3FD08A; --full-mark:#00af62; --full-soft:#113826; --warn:#F0A660; --warn-soft:#3A2614;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#12161C; --surface:#1A2029; --ink:#E7ECF2; --muted:#9AA5B4; --line:#2C3542;
-  --path:#8EA2FF; --path-soft:#1F2847; --full:#4FC2B8; --full-soft:#173634; --warn:#F0A660; --warn-soft:#3A2614;
+  --bg:#0F1419; --surface:#171D25; --ink:#E8EDF3; --muted:#9AA6B5; --line:#2A3441;
+  --path:#6FA3F2; --path-soft:#17294A; --full:#3FD08A; --full-mark:#00af62; --full-soft:#113826; --warn:#F0A660; --warn-soft:#3A2614;
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:inherit}
@@ -35,6 +36,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0; background:var(--bg); color:var(--ink); font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; font-size:16px; line-height:1.5; font-variant-numeric:tabular-nums}
 .wrap{max-width:960px; margin:0 auto; padding:40px 20px 64px}
 h1{font-size:clamp(1.8rem,4vw,2.4rem); line-height:1.1; letter-spacing:-0.02em; margin:0 0 12px; font-weight:700}
+h1::before{content:""; display:block; width:48px; height:4px; border-radius:2px; background:linear-gradient(90deg,var(--path) 0 60%,var(--full-mark) 60% 100%); margin-bottom:14px}
 p{margin:0}
 .lede{color:var(--muted); max-width:68ch}
 .lede + .lede{margin-top:8px}
@@ -47,6 +49,9 @@ select{width:100%; font:inherit; font-size:1.05rem; font-weight:500; color:var(-
 select:disabled{opacity:.55; cursor:not-allowed}
 select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--path); outline-offset:2px}
 
+.check{display:inline-flex; align-items:center; gap:8px; margin-top:14px; font-size:.92rem; color:var(--muted); cursor:pointer}
+.check input{width:16px; height:16px; accent-color:var(--path); margin:0}
+.unsup-note{margin-bottom:16px}
 .status{margin-top:12px; min-height:1.5em; font-size:.92rem; color:var(--muted)}
 .status.err{color:var(--warn)}
 
@@ -71,9 +76,9 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
 .track li:last-child::before{right:50%}
 .track li.on-path::before{background:var(--path)}
 .mark{position:relative; z-index:1; width:12px; height:12px; margin-top:8px; border-radius:50%; background:var(--surface); border:2px solid var(--muted)}
-.full .mark{border-radius:2px; border-color:var(--full); background:var(--full-soft)}
+.full .mark{border-radius:2px; border-color:var(--full-mark); background:var(--full-soft)}
 .stop .mark{width:24px; height:24px; margin-top:2px; background:var(--path); border-color:var(--path)}
-.stop.full .mark{background:var(--full); border-color:var(--full)}
+.stop.full .mark{background:var(--full-mark); border-color:var(--full-mark)}
 .vlabel{margin-top:8px; font-size:.82rem; color:var(--muted)}
 .stop .vlabel{color:var(--ink); font-weight:700; font-size:.95rem}
 .tlabel{font-size:.72rem; color:var(--muted)}
@@ -81,7 +86,7 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
 .legend{display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:14px; font-size:.85rem; color:var(--muted)}
 .legend span{display:inline-flex; align-items:center; gap:8px}
 .legend i{display:inline-block; width:12px; height:12px; border:2px solid var(--muted); border-radius:50%}
-.legend i.f{border-radius:2px; border-color:var(--full); background:var(--full-soft)}
+.legend i.f{border-radius:2px; border-color:var(--full-mark); background:var(--full-soft)}
 .legend i.s{background:var(--path); border-color:var(--path)}
 
 .steps{margin:28px 0 0; padding:0; list-style:none; counter-reset:step; display:grid; gap:12px}
@@ -91,7 +96,7 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
 .steps .inc{color:var(--muted); font-size:.92rem}
 
 .rules{margin-top:40px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px}
-.rule{border-left:3px solid var(--full); padding:2px 0 2px 14px}
+.rule{border-left:3px solid var(--path); padding:2px 0 2px 14px}
 .rule h3{font-size:1rem; margin:0 0 4px}
 .rule p{color:var(--muted); font-size:.93rem}
 .foot{margin-top:28px; font-size:.85rem; color:var(--muted)}
@@ -105,7 +110,7 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
 @media (max-width:720px){ .pickers,.pickers.has-variant{grid-template-columns:1fr} .result{padding:22px 16px} }
 
 @media print{
-  :root{--bg:#fff; --surface:#fff; --ink:#111; --muted:#555; --line:#bbb; --path:#1F3A9E; --path-soft:#E4E9F8; --full:#0B5A55; --full-soft:#DCEEEB; color-scheme:light}
+  :root{--bg:#fff; --surface:#fff; --ink:#111; --muted:#555; --line:#bbb; --path:#0d4b9f; --path-soft:#E3EBF7; --full:#00835A; --full-mark:#00af62; --full-soft:#DDF5E9; color-scheme:light}
   body{background:#fff}
   .wrap{padding:0; max-width:none}
   .pickers,.status,.rules,.foot,.actions{display:none !important}
@@ -139,6 +144,7 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
       <select id="to" disabled><option value="">Select a product first</option></select>
     </div>
   </div>
+  <label class="check"><input type="checkbox" id="inclUnsup"> Include unsupported versions</label>
   <p class="status" id="status" role="status"></p>
 
   <section class="result" id="result" aria-live="polite" hidden>
@@ -164,12 +170,13 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
 <script>
 (function(){
   /* =====================================================================
-
+     ADMIN: products and the JSON file that holds each product's releases.
+     The JSON files live in the same folder as this page.
      ===================================================================== */
   const PRODUCTS = [
     { id: "adss-server",       name: "ADSS Server",        file: "adss-server.json" },
     { id: "signinghub",        name: "SigningHub",         file: "signinghub.json" },
-    { id: "adss-webra-server", name: "ADSS WebRA Server", file: "adss-webra-server.json" }
+    { id: "adss-webra-server", name: "ADSS Web RA Server", file: "adss-webra-server.json" }
   ];
   // Display names for platform keys used inside a product's JSON file.
   // A key without an entry here is shown as written.
@@ -182,7 +189,8 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
 
   const $ = id => document.getElementById(id);
   const VERSION_RE = /^\d+(\.\d+)*$/;
-  let product = null, variants = null, variantSel = "", list = [], fromSel = "", toSel = "";
+  let product = null, variants = null, variantSel = "", list = [], fromSel = "", toSel = "", inclUnsup = false;
+  const isSup = r => r.supported !== false;
 
   function cmp(a,b){
     const x = a.split(".").map(Number), y = b.split(".").map(Number);
@@ -196,7 +204,7 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
   const label = t => t === "full" ? "Full Release" : "Regular Release";
   function esc(s){ return String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])); }
   function plural(n,word){ return n + " " + word + (n === 1 ? "" : "s"); }
-  function validList(d){ return Array.isArray(d) && d.length > 1 && d.every(r => r && typeof r.version === "string" && VERSION_RE.test(r.version) && (r.type === "full" || r.type === "regular")); }
+  function validList(d){ return Array.isArray(d) && d.length > 1 && d.every(r => r && typeof r.version === "string" && VERSION_RE.test(r.version) && (r.type === "full" || r.type === "regular") && (r.supported === undefined || typeof r.supported === "boolean")); }
   function setStatus(t, err){ $("status").textContent = t || ""; $("status").className = "status" + (err ? " err" : ""); }
 
   // Core rule set
@@ -219,14 +227,17 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
   }
 
   function optionsFor(items, placeholder){
-    return `<option value="">${placeholder}</option>` + items.map(r => `<option value="${esc(r.version)}">${esc(v(r.version))} (${label(r.type)})</option>`).join("");
+    return `<option value="">${placeholder}</option>` + items.map(r => `<option value="${esc(r.version)}">${esc(v(r.version))} (${label(r.type)}${isSup(r) ? "" : ", unsupported"})</option>`).join("");
   }
 
   // Current list shows only versions older than the target; target list only versions newer than the current.
   function fillVersions(){
-    const newest = list[list.length-1].version, oldest = list[0].version;
-    const fromItems = toSel ? list.filter(r => cmp(r.version, toSel) < 0) : list.filter(r => r.version !== newest);
-    const toItems = fromSel ? list.filter(r => cmp(r.version, fromSel) > 0) : list.filter(r => r.version !== oldest);
+    const sup = list.filter(isSup);
+    const fromBase = inclUnsup ? list : sup;          // current: may include unsupported
+    const toBase = sup;                                // target: supported only
+    const newest = sup.length ? sup[sup.length-1].version : "", oldest = fromBase.length ? fromBase[0].version : "";
+    const fromItems = toSel ? fromBase.filter(r => cmp(r.version, toSel) < 0) : fromBase.filter(r => r.version !== newest);
+    const toItems = fromSel ? toBase.filter(r => cmp(r.version, fromSel) > 0) : toBase.filter(r => r.version !== oldest);
     $("from").innerHTML = optionsFor(fromItems, fromItems.length ? "Select a version" : "No older versions available");
     $("to").innerHTML = optionsFor(toItems, toItems.length ? "Select a version" : "No newer versions available");
     $("from").value = fromSel; $("to").value = toSel;
@@ -244,7 +255,9 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
 
   function applyList(data){
     const seen = new Set();
-    list = data.filter(r => seen.has(r.version) ? false : seen.add(r.version)).sort((a,b) => cmp(a.version,b.version));
+    list = data.filter(r => seen.has(r.version) ? false : seen.add(r.version))
+               .map(r => ({ version: r.version, type: r.type, supported: r.supported !== false }))
+               .sort((a,b) => cmp(a.version,b.version));
     fromSel = ""; toSel = ""; fillVersions();
   }
   function showVariant(){
@@ -301,6 +314,7 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
       el.innerHTML = `<p class="notice">Downgrades aren’t supported. Choose a target version newer than ${esc(v(r.from.version))}.</p>`;
       notifyFrame(); return;
     }
+    const unsupNote = isSup(r.from) ? "" : `<p class="notice unsup-note">${esc(v(r.from.version))} is no longer supported. Please upgrade as soon as possible; the path below still applies.</p>`;
     const stops = r.stops, mid = stops.length - 2;
     const route = stops.map((s,i) => (i ? `<span class="arrow" aria-hidden="true">→</span>` : "") + `<span class="${(i > 0 && i < stops.length-1) ? "via" : ""}">${esc(v(s.version))}</span>`).join("");
     const summary = mid === 0 ? "Direct upgrade. No intermediate release needed." : `${plural(mid,"intermediate step")}: install Full Release ${esc(v(stops[1].version))} first.`;
@@ -324,7 +338,7 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
       steps.push(`<li><strong>Upgrade ${esc(v(a.version))} to ${esc(v(b.version))} (${label(b.type)})</strong><span class="inc">${incText}</span></li>`);
     }
 
-    el.innerHTML = `
+    el.innerHTML = `${unsupNote}
       <div class="route">${route}</div>
       <p class="summary">${summary}</p>
       <div class="track-scroll"><ol class="track" aria-label="Releases from ${esc(v(r.from.version))} to ${esc(v(r.to.version))}">${track}</ol></div>
@@ -371,6 +385,11 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(
   }
 
   $("product").addEventListener("change", e => loadProduct(e.target.value));
+  $("inclUnsup").addEventListener("change", e => {
+    inclUnsup = e.target.checked;
+    if(!inclUnsup && fromSel){ const f = list.find(r => r.version === fromSel); if(f && !isSup(f)) fromSel = ""; }
+    if(list.length){ fillVersions(); render(); }
+  });
   $("variant").addEventListener("change", e => {
     variantSel = e.target.value; hideResult();
     if(variantSel && variants) applyList(variants[variantSel]); else resetVersions("Select a platform first");
